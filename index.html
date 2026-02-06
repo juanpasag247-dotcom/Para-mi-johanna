@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Para mi Blanquita Hermosa</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --pink:#ff4d6d;
+ --gold:#ffb703;
+ --glass:rgba(255,255,255,.14);
+}
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:radial-gradient(circle at top,#3a0024,#000);
+ font-family:'Quicksand',sans-serif;
+ color:#fff;
+ overflow:hidden;
+}
+
+/* estrellas */
+#stars{position:fixed;inset:0;z-index:0}
+.star{position:absolute;width:2px;height:2px;background:white;opacity:.6}
+
+/* cards */
+.card{
+ z-index:2;
+ background:var(--glass);
+ backdrop-filter:blur(16px);
+ -webkit-backdrop-filter:blur(16px);
+ border-radius:26px;
+ padding:32px 22px;
+ max-width:360px;
+ width:92%;
+ text-align:center;
+ border:1px solid rgba(255,255,255,.18);
+ box-shadow:0 0 35px rgba(255,77,109,.35);
+ transition:.5s ease;
+}
+
+.hidden{
+ opacity:0;
+ transform:scale(.95);
+ pointer-events:none;
+}
+
+.nickname{
+ letter-spacing:2px;
+ color:var(--gold);
+ font-size:.75rem;
+}
+
+h1{
+ font-family:'Dancing Script',cursive;
+ color:var(--pink);
+ font-size:2.2rem;
+ margin:10px 0;
+}
+
+p{
+ line-height:1.6;
+ color:#ffe5ec;
+ font-size:1rem;
+}
+
+button{
+ border:none;
+ width:100%;
+ padding:14px;
+ border-radius:40px;
+ font-weight:700;
+ font-size:1rem;
+ cursor:pointer;
+ margin-top:20px;
+}
+
+.primary{
+ background:var(--pink);
+ color:white;
+ box-shadow:0 5px 15px rgba(255,77,109,.5);
+}
+
+/* iconos */
+.icon{
+ font-size:72px;
+ cursor:pointer;
+ animation:pulse 1.3s infinite;
+}
+@keyframes pulse{
+ 0%,100%{transform:scale(1)}
+ 50%{transform:scale(1.15)}
+}
+
+/* corazones */
+.heart{
+ position:fixed;
+ bottom:-20px;
+ animation:float 4s linear forwards;
+}
+@keyframes float{
+ to{transform:translateY(-120vh);opacity:0}
+}
+
+/* final dorado */
+.gold{
+ background:linear-gradient(135deg,#ffcc70,#ffb703);
+ color:#4a2c00;
+ box-shadow:0 0 40px rgba(255,183,3,.8);
+}
+.gold h1,.gold p{color:#4a2c00}
+.gold p{font-weight:600}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<audio id="music" loop>
+ <source src="https://cdn.pixabay.com/download/audio/2022/10/30/audio_6f75cc57c3.mp3">
+</audio>
+
+<!-- CARD 1 -->
+<div class="card" id="c1">
+ <span class="nickname">Para Johanna</span>
+ <h1>Hola mi blanquita hermosa ❤️</h1>
+ <p>Quería decirte algo… pero con calma.</p>
+ <button class="primary" onclick="go(1)">Sigue</button>
+</div>
+
+<!-- CARD 2 -->
+<div class="card hidden" id="c2">
+ <p>No voy a decir “ojos perfectos”.</p>
+ <p>Voy a decir <strong>esa forma tuya de mirar</strong>, cuando estás seria, cuando te enojas un poquito y cuando sin decir nada haces que me quede.</p>
+ <button class="primary" onclick="go(2)">Sigue</button>
+</div>
+
+<!-- CARD 3 -->
+<div class="card hidden" id="c3">
+ <p>Y tu sonrisa…</p>
+ <p>No la usas todo el tiempo, pero cuando aparece cambia el ambiente y me baja la guardia.</p>
+ <p>Eres dulce y fuerte al mismo tiempo.</p>
+ <button class="primary" onclick="go(3)">Sigue</button>
+</div>
+
+<!-- CARD 4 -->
+<div class="card hidden" id="c4">
+ <p>No eres perfecta.</p>
+ <p>Eres real, intensa, a veces enojona 😌… y eso me encanta.</p>
+ <p>Por eso quiero preguntarte algo.</p>
+ <button class="primary" onclick="go(4)">Sigue</button>
+</div>
+
+<!-- CARD SAN VALENTÍN -->
+<div class="card hidden" id="c5">
+ <h1>¿Quieres ser mi San Valentín? ❤️</h1>
+ <p>No solo por un día, sino porque contigo todo se siente mejor.</p>
+ <div class="icon" onclick="go(5)">❤️</div>
+ <p style="font-size:.9rem">Toca el corazón</p>
+</div>
+
+<!-- FINAL -->
+<div class="card hidden gold" id="c6">
+ <h1>Te amo</h1>
+ <p>Y ya quiero verte.</p>
+</div>
+
+<script>
+// estrellas
+const stars=document.getElementById("stars");
+for(let i=0;i<70;i++){
+ const s=document.createElement("div");
+ s.className="star";
+ s.style.left=Math.random()*100+"%";
+ s.style.top=Math.random()*100+"%";
+ stars.appendChild(s);
+}
+
+// música
+const music=document.getElementById("music");
+music.volume=0.35;
+
+// navegación
+function go(n){
+ document.getElementById("c"+(n+1)).style.display="block";
+ document.getElementById("c"+n).classList.add("hidden");
+ document.getElementById("c"+(n+1)).classList.remove("hidden");
+
+ if(n===1) music.play().catch(()=>{});
+ if(n===5) lanzarCorazones();
+}
+
+// corazones
+function lanzarCorazones(){
+ let i=0;
+ const inter=setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=14+Math.random()*18+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),4000);
+  if(i++>22) clearInterval(inter);
+ },300);
+}
+</script>
+
+</body>
+</html>
